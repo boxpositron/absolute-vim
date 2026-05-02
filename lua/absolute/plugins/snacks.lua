@@ -6,7 +6,20 @@ return {
 	opts = {
 		bigfile = { enabled = true },
 		quickfile = { enabled = true },
-		-- input, notifier added in Phase 2
+		input = { enabled = true },
+		notifier = {
+			enabled = true,
+			timeout = 3000,
+			style = "compact",
+			top_down = true,
+			icons = {
+				debug = "",
+				error = "",
+				info = "",
+				trace = "✎",
+				warn = "",
+			},
+		},
 		-- picker added in Phase 3
 	},
 }
