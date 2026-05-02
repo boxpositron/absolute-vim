@@ -66,18 +66,18 @@ vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz", opts)
 opts.desc = "Jump down and center screen"
 vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz", opts)
 
-opts.desc = "Jump to next location and center screen"
-vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz", opts)
+opts.desc = "Next location-list entry"
+vim.keymap.set("n", "]l", "<cmd>lnext<CR>zz", opts)
 
-opts.desc = "Jump to previous location and center screen"
-vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz", opts)
+opts.desc = "Previous location-list entry"
+vim.keymap.set("n", "[l", "<cmd>lprev<CR>zz", opts)
 
 -- Search Regex Keymap
 opts.desc = "Regex Replace"
 vim.keymap.set("n", "<leader>sr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], opts)
 
 opts.desc = "Replace selected text"
-vim.keymap.set("v", "<leader>ss", [[:s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], opts)
+vim.keymap.set("v", "<leader>sr", [[:s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], opts)
 
 -- -- Source File Keymap
 -- opts.desc = "Source File"

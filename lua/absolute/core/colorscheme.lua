@@ -1,3 +1,5 @@
+local ThemeRegistry = require("absolute.core.theme-registry")
+
 local function SetupWindowPreferences()
 	-- Utility function to get the blend value or set a default
 	local function get_blend_value(group_name, default_blend)
@@ -20,24 +22,15 @@ local function SetupWindowPreferences()
 end
 
 local function SyncWezTerm()
-	local colorschemes = {
-		["tokyonight-day"] = "Tokyo Night Day",
-		["tokyonight-night"] = "Tokyo Night Night",
-		["tokyonight-storm"] = "Tokyo Night Storm",
-		["tokynight-moon"] = "Tokyo Night Moon",
-		["catppuccin-frappe"] = "Catppuccin Frappe",
-		["catppuccin-latte"] = "Catppuccin Latte",
-		["catppuccin-macchiato"] = "Catppuccin Macchiato",
-		["catppuccin-mocha"] = "Catppuccin Mocha",
-	}
-
 	vim.api.nvim_create_autocmd("ColorScheme", {
 		group = vim.api.nvim_create_augroup("wezterm_colorscheme", { clear = true }),
 		callback = function(args)
 			SetupWindowPreferences()
 
-			local colorscheme = colorschemes[args.match]
-			if not colorscheme then
+			-- Get terminal theme from registry
+			local wezterm_theme = ThemeRegistry.get_theme(args.match, "wezterm")
+			if not wezterm_theme then
+				-- Theme not in registry, skip silently
 				return
 			end
 
@@ -54,9 +47,9 @@ local function SyncWezTerm()
 
 			assert(file)
 
-			file:write(colorscheme)
+			file:write(wezterm_theme)
 			file:close()
-			-- vim.notify("Setting WezTerm color scheme to " .. colorscheme, vim.log.levels.INFO)
+			-- vim.notify("Setting WezTerm color scheme to " .. wezterm_theme, vim.log.levels.INFO)
 		end,
 	})
 end
@@ -75,6 +68,13 @@ local function SyncGhostyTerm()
 
 			local notifyOpts = { title = "Set Ghostty Theme" }
 
+			-- Get terminal theme from registry
+			local ghostty_colorscheme = ThemeRegistry.get_theme(args.match, "ghostty")
+			if not ghostty_colorscheme then
+				-- Theme not in registry, skip silently
+				return
+			end
+
 			-- if the file does not exists, exit early
 
 			local filename = vim.fn.expand("$XDG_CONFIG_HOME/ghostty/colorscheme")
@@ -86,14 +86,14 @@ local function SyncGhostyTerm()
 			-- lets check if ghostty supports the theme
 			-- ghostty +list-themes | xargs -I {} echo {} | grep <theme>
 
-			local cmd = "ghostty +list-themes | sed 's/ (resources)//g' | grep '^" .. args.match .. "$'"
+			local cmd = "ghostty +list-themes | sed 's/ (resources)//g' | grep '^" .. ghostty_colorscheme .. "$'"
 
 			local status = vim.fn.system(cmd)
 			local trimmed_output = vim.fn.substitute(status, "^s+|s+$", "", "g")
 			-- check if status is empty
 
 			if trimmed_output == "" then
-				vim.notify(args.match .. " is not supported by Ghostty", vim.log.levels.ERROR, notifyOpts)
+				vim.notify(ghostty_colorscheme .. " is not supported by Ghostty", vim.log.levels.ERROR, notifyOpts)
 				return
 			end
 
@@ -103,7 +103,7 @@ local function SyncGhostyTerm()
 
 			assert(file)
 
-			local theme_string = 'theme = "' .. args.match .. '"'
+			local theme_string = 'theme = "' .. ghostty_colorscheme .. '"'
 
 			file:write(theme_string)
 			file:close()

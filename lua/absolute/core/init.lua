@@ -6,6 +6,13 @@ local current_home = os.getenv("HOME")
 
 vim.g.python3_host_prog = current_home .. "/.pyenv/versions/py3nvim/bin/python"
 
+vim.opt.title = true
+
+vim.opt.titlestring = "%{fnamemodify(getcwd(), ':t')}"
+
+-- auto reload
+vim.o.autoread = true
+
 -- disable nvim intro
 vim.opt.shortmess:append("sI")
 
@@ -73,5 +80,27 @@ vim.api.nvim_create_autocmd("InsertLeave", {
 		set_cursor_color("#7DF9FF") -- Blue in visual mode
 	end,
 })
+
+vim.api.nvim_create_user_command("GitRootRun", function(opts)
+	local cmd = opts.args
+	local git_root = vim.fn.systemlist("git rev-parse --show-toplevel")[1]
+	if git_root and git_root ~= "" then
+		vim.cmd("!cd " .. git_root .. " && " .. cmd)
+	else
+		print("Not in a Git repository.")
+	end
+end, { nargs = "+" })
+
+local opts = { noremap = true, silent = true }
+opts.desc = "Run command in Git root"
+
+vim.keymap.set("n", "<leader>gr", function()
+	local command = vim.fn.input("$: ")
+	if command ~= "" then
+		vim.cmd("GitRootRun " .. command)
+	else
+		print("No command entered.")
+	end
+end, opts)
 
 -- Add similar autocommands for other modes as needed

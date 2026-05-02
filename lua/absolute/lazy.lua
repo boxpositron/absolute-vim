@@ -27,7 +27,10 @@ require("lazy")
             change_detection = {
                 notify = false,
             },
+            ui = {
+                border = "rounded",
+            },
         })
 
 require("absolute.core.colorscheme")
-require("../current-theme");
+require("current-theme")
