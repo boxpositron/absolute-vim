@@ -147,7 +147,6 @@ SetupAutocommands()
 local opts = { noremap = true, silent = true }
 
 opts.desc = "Fuzzy find colorschemes"
-vim.api.nvim_set_keymap("n", "<leader>cs", "<cmd>Telescope colorscheme<CR>", opts)
-
-opts.desc = "Fuzzy find themes"
-vim.api.nvim_set_keymap("n", "<leader>th", "<cmd>Telescope themes<CR>", opts)
+vim.keymap.set("n", "<leader>cs", function()
+	Snacks.picker.colorschemes()
+end, opts)

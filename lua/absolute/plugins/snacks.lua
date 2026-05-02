@@ -20,6 +20,13 @@ return {
 				warn = "",
 			},
 		},
-		-- picker added in Phase 3
+		picker = {
+			enabled = true,
+			ui_select = true,
+		},
 	},
+	config = function(_, opts)
+		require("snacks").setup(opts)
+		require("absolute.after.snacks")
+	end,
 }

@@ -14,9 +14,9 @@ vim.keymap.set("n", "]t", function()
     todo_comments.jump_next()
 end, opts)
 
-opts.desc = "Open Comments in Telescope"
+opts.desc = "Open todo comments in picker"
 vim.keymap.set("n", "<leader>pt", function()
-    vim.cmd([[TodoTelescope]])
+    Snacks.picker.todo_comments()
 end, opts)
 
 opts.desc = "Open Comments in Trouble"

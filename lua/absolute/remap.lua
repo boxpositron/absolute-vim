@@ -3,8 +3,10 @@ local opts = {
 	silent = true,
 }
 
-opts.desc = "Show Keymap"
-vim.keymap.set("n", "<leader>?", "<cmd>Telescope keymaps<CR>", opts) -- toggle file explorer
+opts.desc = "Show keymaps"
+vim.keymap.set("n", "<leader>?", function()
+	Snacks.picker.keymaps()
+end, opts)
 
 opts.desc = "Select All"
 vim.keymap.set("n", "<C-a>", "gg0vG$", opts) -- select all
