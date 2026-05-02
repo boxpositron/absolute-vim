@@ -4,7 +4,6 @@ return {
 	branch = "main", -- This is the regexp branch, use this for the new version
 	dependencies = {
 		"neovim/nvim-lspconfig",
-		"nvim-telescope/telescope.nvim",
 	},
 	config = function()
 		require("absolute.after.venv-selector")
