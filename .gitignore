@@ -49,3 +49,6 @@ luac.out
 .DS_Store
 /Screenshots/*
 .env
+
+# oh-my-claudecode session state
+.omc/
